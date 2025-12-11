@@ -1,0 +1,121 @@
+COMBINED SURVEY + APP USAGE DATA ENCODING KEY
+================================================================================
+
+SURVEY DATA ENCODINGS:
+----------------------------------------
+
+AGE:
+  18-34 -> 0
+  35 - 54 -> 1
+  55 - 74 -> 2
+  75 or older -> 3
+  Under 18 -> 4
+
+ANNUAL_INCOME:
+  $0 - $10,000 -> 0
+  $11,000 - $25,000 -> 1
+  $151,000 or more -> 2
+  $26,000 - $75,000 -> 3
+  $76,000 - $150,000 -> 4
+
+COUNTRY:
+  BR -> 0
+  CO -> 1
+  DE -> 2
+  FR -> 3
+  GB -> 4
+  JP -> 5
+  MX -> 6
+  RU -> 7
+  TW -> 8
+  US -> 9
+
+DUOLINGO_PLATFORM:
+  Android phone or tablet -> 0
+  Web browser -> 1
+  iPhone or iPad -> 2
+
+DUOLINGO_SUBSCRIBER:
+  I don't know if I pay for Duolingo Plus -> 0
+  No, I have never paid for Duolingo Plus -> 1
+  No, but I have previously paid for Duolingo Plus -> 2
+  Yes, I currently pay for Duolingo Plus -> 3
+
+DUOLINGO_USAGE:
+  Daily -> 0
+  I don't use Duolingo -> 1
+  Less than once a month -> 2
+  Monthly -> 3
+  Weekly -> 4
+
+EMPLOYMENT_STATUS:
+  Employed full-time -> 0
+  Employed part-time -> 1
+  Retired -> 2
+  Unemployed -> 3
+
+GENDER:
+  Female -> 0
+  Male -> 1
+  Other -> 2
+  Prefer not to say -> 3
+
+PRIMARY_LANGUAGE_PROFICIENCY:
+  Advanced -> 0
+  Beginner -> 1
+  Intermediate -> 2
+
+STUDENT:
+  Full-time student -> 0
+  Not currently a student -> 1
+  Part-time student -> 2
+
+FUTURE_CONTACT:
+  No -> 0
+  Yes -> 1
+
+PRIMARY_LANGUAGE_COMMITMENT:
+  I'm extremely committed to learning this language. -> 0
+  I'm moderately committed to learning this language. -> 1
+  I'm not at all committed to learning this language. -> 2
+  I'm slightly committed to learning this language. -> 3
+  I'm very committed to learning this language. -> 4
+
+PRIMARY_LANGUAGE_REVIEW:
+  I am using Duolingo to learn this language for the first time. -> 0
+  I am using Duolingo to review a language I've studied before. -> 1
+
+PRIMARY_LANGUAGE_MOTIVATION:
+  I am interested in a culture that speaks this language -> 0
+  I am preparing for a trip -> 1
+  I don't want to forget what I've previously learned -> 2
+  I like to learn new languages -> 3
+  I need to be able to speak the local language where I live -> 4
+  I need to learn this language for school -> 5
+  I want my family to learn a language together -> 6
+  I want to advance professionally or economically -> 7
+  I want to challenge myself -> 8
+  I want to connect with my heritage or identity -> 9
+  I want to improve relationships with some of the people in my life -> 10
+  I want to keep my brain healthy -> 11
+  I want to use my time more productively -> 12
+
+
+================================================================================
+
+APP USAGE DATA ENCODINGS:
+----------------------------------------
+
+TOOK_PLACEMENT_TEST:
+  False -> 0
+  True -> 1
+
+
+================================================================================
+
+DATASET INFORMATION:
+----------------------------------------
+Total users: 5362
+Total columns: 28
+Survey columns: 17
+App usage columns: 12

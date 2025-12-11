@@ -1,0 +1,447 @@
+========================================
+IMPORTANT PROMPTS - Duolingo Exam Project
+========================================
+
+[Initial Instruction]
+"keep track of important prompts throughout this process."
+
+[Data Analysis Task]
+"go through some of the user ids in the two csv files im curious to see if the ids in one csv correlate to the other"
+
+- Created analysis to check user ID overlap between survey_data.csv and survey_users_app_usage.csv
+- Added notebook cell to compare unique user IDs and find intersections
+- This helps determine if datasets are from same user population for combined analysis
+
+[Data Cleaning Focus]
+"just a reminder for the future, we dont need to begin working with the survey_users_app data yet"
+
+- Focus on cleaning survey_data.csv first
+- Hold off on survey_users_app_usage.csv for now
+- Complete survey data cleaning before moving to app usage data
+
+[Notebook Cleanup]
+"remove anything to do with app data past the initial import"
+
+- Cleaned up notebook to focus only on survey data processing
+- Removed duplicate cells and app usage data processing
+- Created clean workflow: import → explore → clean → convert types → analyze missing values → summary
+
+[Prompt Tracking Reminder]
+"remember to update the prompts.txt for each prompt"
+
+- Continue tracking important prompts and decisions throughout the process
+- Document key workflow changes and data cleaning steps
+
+[Data Cleaning Summary Request]
+"alright so the data so far looks fine, create a summary in a new cell of what weve dne so far (cleaning)"
+
+- Created comprehensive cleaning summary cell
+- Documents original data shape, cleaning steps completed, and next steps
+- Shows progress: duplicates removed, data types converted, missing values analyzed
+- Provides clear overview of what's been accomplished and what's next
+
+[Summary Format Preference]
+"doesnt need to be prints just comments works"
+
+- Changed summary from print statements to comment format
+- Cleaner, more readable documentation style
+- No execution needed, just documentation of progress
+
+[Encoding Request]
+"in the cell before it encode discrete values"
+
+- Added encoding step for categorical variables using LabelEncoder
+- Creates encoded versions of all categorical columns for analysis
+- Handles missing values by filling with 'Unknown' before encoding
+- Stores encoders in dictionary for potential inverse transformation
+- Shows sample of original vs encoded values
+
+[Encoding Documentation Request]
+"but also in a comment in a cell under it note what each new value means and which discrete number it corresponds to"
+
+- Created comprehensive encoding mapping reference cell
+- Documents all original values and their corresponding encoded numbers
+- Shows complete mapping for all categorical variables
+- Highlights key variables (age, gender, usage, employment) for easy reference
+- Notes that 'Unknown' represents missing data
+
+[Error Fix]
+"NameError: name 'le_dict' is not defined"
+
+- Fixed encoding mapping cell to check if le_dict exists before using it
+- Added error handling to prevent NameError when cells run out of order
+- Provides helpful message to run encoding cell first if needed
+
+[Data Cleaning Strategy]
+"before encoding lets drop missing values then check the info"
+
+- Added missing value dropping step before encoding
+- Shows missing values before and after dropping
+- Displays data info after cleaning
+- Ensures clean data before categorical encoding
+
+[Missing Values Analysis Request]
+"lets not delete missing values right now. instead just give me missing values per column (already there, good) and as a percentage"
+
+- Changed approach to analyze missing values without dropping them
+- Shows missing values count per column
+- Calculates missing value percentages
+- Provides summary statistics about missing data
+- Keeps all data for now, just analyzes the missing patterns
+
+[Encoding Strategy]
+"in the data conversion section lets encode values categorical data. for now we just ignore missing data and skip over that"
+
+- Added encoding step to data conversion cell
+- Encodes only non-null values, skips missing data
+- Creates encoded versions of categorical columns
+- Stores encoders for potential inverse transformation
+- Shows sample of original vs encoded values
+
+[Encoding Verification]
+"this is what the head looks like are you sure theyre encoded right? shouldnt age be something like 1 if 18-34 or 2 if 35-54?"
+
+- Added verification cell to check if encoding worked properly
+- Shows original vs encoded values side by side
+- Displays encoding mapping (what each number means)
+- Checks data types of encoded columns
+- Verifies that categorical values are converted to numbers
+
+[Warning Fix]
+"try using .loc instead"
+
+- Fixed SettingWithCopyWarning by using .loc for all column assignments
+- Changed surv_data_clean['col'] to surv_data_clean.loc[:, 'col']
+- Prevents pandas warnings about modifying copies of DataFrames
+- Encoding is working correctly (18-34 -> 0, 35-54 -> 1, Male -> 1, Female -> 0)
+
+[DataFrame Structure Change]
+"for now instead of making a different column for encoded values make a new df to store the encoded and well display the head of that instead"
+
+- Changed approach to create separate encoded dataframe
+- surv_data_clean keeps original categorical values
+- surv_data_encoded contains numeric encoded values
+- Shows head of encoded dataframe with key columns
+- Cleaner separation between original and encoded data
+
+[TypeError Fix]
+"TypeError: Cannot setitem on a Categorical with a new category, set the categories first"
+
+- Fixed categorical column assignment error
+- Convert categorical columns to object type in encoded dataframe
+- Allows assignment of numeric encoded values
+- Prevents TypeError when transforming categorical data
+
+[Alternative Encoding Approach]
+"same error, TypeError: Cannot setitem on a Categorical with a new category"
+
+- Changed approach to create new columns with _encoded suffix
+- Avoids modifying existing categorical columns
+- Creates separate encoded columns instead of overwriting
+- Shows original and encoded values side by side
+
+[DataFrame Cleanup]
+"for survey data encoded remove the original non encoded cols"
+
+- Added cell to remove original categorical columns from encoded dataframe
+- Keeps only non-categorical columns and _encoded columns
+- Creates clean encoded dataframe with only numeric data
+- Shows final encoded dataframe structure
+
+[Additional Encoding Request]
+"also make sure to encode future_contact, other resources, primary language, commitment, etc."
+
+- Added text columns to encoding list: future_contact, other_resources, primary_language_commitment, etc.
+- Combined categorical and text columns into all_cols_to_encode
+- Updated encoding loop to process all columns
+- Updated cleanup to remove all original columns, keeping only encoded versions
+
+[Simplified Encoding Approach]
+"in your code dont separate categorical vs tex cols just encode everything at once and make a key in a txt file to help understand the encodings"
+
+- Simplified approach: encode all columns at once without separating categorical vs text
+- Combined all columns into single all_cols_to_encode list
+- Added encoding key file creation (encoding_key.txt) with complete mapping
+- Shows progress for each encoded column
+- Creates comprehensive reference file for understanding encoded values
+
+[Missing Value Handling Strategy]
+"in the dropping missing values seciton lets drop the col with >25% missing. also update encoding key after dropping cols. then for anything <25% but >5%, lets replace with the median, and for <5% we can drop missing rows"
+
+- Drop columns with >25% missing values
+- Fill columns with 6-25% missing with median (numeric) or mode (categorical)
+- Drop rows for columns with <6% missing values (threshold updated to 6%)
+- Update encoding key file after column removal
+- Comprehensive missing value strategy based on percentage thresholds
+
+[Update to Use Encoded Dataframe]
+"in this column and below, make sure to update to use the new fully encoded df"
+
+- Updated all missing value handling to work with surv_data_encoded instead of surv_data_clean
+- All operations now performed on the fully encoded numeric dataframe
+- Encoding key updated to reflect only remaining columns after cleanup
+- Final dataset is fully encoded and cleaned, ready for analysis
+
+[Outlier Analysis]
+"alright this looks good so far. also get me stats for outliers in the survey_time_spent_seconds and survey_complete cols"
+
+- Added comprehensive outlier analysis for time_spent_seconds
+- Used IQR (Interquartile Range) method to identify outliers
+- Calculated Q1, Q3, IQR, and outlier boundaries (1.5 * IQR)
+- Shows count and percentage of outliers above and below boundaries
+- Displays 5 fastest and 5 slowest completion times
+- Added survey_complete statistics and completion rates
+- Cross-analysis of time spent by completion status (completed vs not completed)
+
+"in that same cell before analyzing change the time_spent to their absolute value"
+
+- Convert time_spent_seconds to absolute values before analysis
+- Handles any potential negative values in the data
+
+"how is the lower bound still negative??"
+
+- Fixed lower bound calculation to ensure it's never negative
+- Added `lower_bound = max(0, lower_bound)` to constrain to 0 minimum
+- Makes sense for time values which cannot be negative
+- Updated output message to indicate adjustment
+
+[Remove Extreme Outliers]
+"alright in a cell below, lets remove all rows above 3*iqr"
+
+- Added new cell to remove extreme outliers from time_spent_seconds
+- Uses threshold of Q3 + 3*IQR (more conservative than 1.5*IQR)
+- Shows count and percentage of rows to be removed
+- Displays sample of extreme values being removed
+- Updates dataset and shows new statistics after removal
+- Reports shape before/after and number of rows removed
+
+[Check Fast Completions]
+"how many time spent less than 30"
+
+- Added cell to check entries with time_spent_seconds < 30
+- Shows total count and percentage
+- Breaks down distribution into intervals: 0-10s, 10-20s, 20-30s
+- Helps identify potentially rushed or invalid responses
+
+[Complete Workflow Summary]
+"in a cell below make a list of everything weve done so far"
+
+- Created comprehensive summary cell documenting all 11 cleaning steps
+- Includes detailed docstring with checkmarks
+- Shows final dataset information (shape, columns)
+- Lists all encoded and non-encoded columns
+- Provides next steps suggestions
+
+[App Usage Data Cleaning - Start]
+"alright i like this. now for the other dataset (survey_users_app) lets also clean it up. to start lets encode everything into a new df"
+
+- Added initial exploration of app_data
+- Removed duplicate user_ids
+- Automatically identified columns to encode (non-numeric, excluding user_id)
+- Encoded all categorical columns using LabelEncoder
+- Created app_data_encoded dataframe
+- Removed original text columns, kept only encoded versions
+- Created app_encoding_key.txt for reference
+
+"dont encode the dattime"
+
+- Updated encoding logic to skip datetime columns
+- Identifies datetime columns by checking for 'date' or 'time' in column name
+- Keeps datetime columns in original format
+- Shows which columns are datetime vs. which will be encoded
+
+[Drop Unnamed Column]
+"alright, onto dropping. first delete that missing 12th col"
+
+- Added cell to identify and drop unnamed columns
+- Searches for columns with 'Unnamed' in name or empty string
+- Drops all unnamed columns found
+- Shows updated shape and remaining columns
+
+"also make an encoding key for this as well"
+
+- Encoding key for app data is already being created in Cell 13
+- Creates app_encoding_key.txt file
+- Shows mapping for took_placement_test: False -> 0, True -> 1
+- Fixed syntax error (extra backticks) in Cell 14
+
+[Remove Non-Overlapping User IDs]
+"now, between these two datasets, lets remove user ids that dont overlap"
+
+- Added cell to find overlapping user IDs between survey and app data
+- Shows count of overlapping vs non-overlapping user IDs
+- Filters both datasets to keep only matching user IDs
+- Reports shape before/after for both datasets
+- Updates both surv_data_encoded and app_data_encoded to filtered versions
+- Ensures both datasets have the same users for analysis
+
+[Combine Datasets]
+"cool now lets combine the two datasets on uid and create a new csv"
+
+- Added cell to merge survey and app data on user_id
+- Uses inner join to combine datasets (only matching users)
+- Adds suffixes (_survey, _app) for duplicate column names
+- Shows combined dataset shape and all column names
+- Saves combined dataset to 'combined_survey_app_data.csv'
+- Creates single dataset with both survey responses and app usage metrics
+- Preview shows first few rows of combined data
+
+"lets also make a combined encoding key"
+
+- Added combined encoding key creation in Cell 16
+- Creates 'combined_encoding_key.txt' with all encodings
+- Organized into sections: Survey Data Encodings and App Usage Data Encodings
+- Includes dataset information (total users, columns, etc.)
+- Comprehensive reference for all encoded values in the combined dataset
+
+[Update Paths for Data Cleaning Folder]
+"moved code into data_cleaning folder update code to reflect this. just change path of combined outputs"
+
+- Updated output paths to save combined files to parent directory
+- combined_survey_app_data.csv -> ../combined_survey_app_data.csv
+- combined_encoding_key.txt -> ../combined_encoding_key.txt
+- Keeps combined outputs in main project directory for easy access
+
+[Analysis Notebook - Variable Distributions]
+"in analysis.ipynb give me charts showing distributions of each variable"
+
+- Created analysis/analysis.ipynb for data visualization
+- Cell 0: Import libraries (pandas, matplotlib, seaborn) and load combined dataset
+- Cell 1: All encoded variables distributions (bar charts in grid layout)
+  - Shows all encoded columns (survey + app)
+  - 3-column grid layout with automatic row calculation
+  - Count labels on each bar
+  - Clean titles and formatting
+- Cell 2: All numeric variables distributions (histograms)
+  - 9 numeric variables (time_spent_seconds + 8 app metrics)
+  - Histograms with 30 bins
+  - Mean and median lines with labels
+  - Color-coded statistics
+- Cell 3: Boolean variables distributions (pie charts)
+  - survey_complete and purchased_subscription
+  - Percentage labels
+  - Clear legend
+- Cell 4: Summary statistics table
+  - Describe() output for all numeric variables
+  - Sample encoded variable statistics
+
+"on the distributions, dont bother separating them b app usage/survey anymore"
+
+- Unified all visualizations to show combined data without separation
+- Cell 1: Shows ALL encoded variables together (17 total)
+- Cell 2: Shows ALL numeric variables together (9 total)
+- Simplified and cleaner presentation
+
+[Distribution Analysis Notes]
+"save these notes in a distrbution notes text file: [extensive notes on all variables]"
+
+- Created distribution_notes.txt with comprehensive analysis of all variables
+- Documented encoding issues that need fixing (annual_income, usage, proficiency, student, lang_commitment)
+- Identified research questions and correlations to explore
+- Listed action items: fix encodings, remove outliers, create correlation matrices
+- Proposed derived metrics: lesson completion %, wealth score, active days %
+- Documented paper/project proposals: platform analysis, motivation strategies, wealth/subscription study
+- Organized by sections: Encoded Variables, Numeric Variables, Next Steps, Proposals
+
+[Fix All Encodings in Analysis Notebook]
+"in analysis ipynb can you fix all the encodings as detailed in the notes"
+
+- Added Cell 1 (before distributions) to fix all encoding issues
+- Created combined_data_fixed with remapped encodings:
+  - annual_income_encoded: 3→2, 4→3, 2→4 (ordinal progression)
+  - duolingo_usage_encoded: reversed order (0→4, shift rest)
+  - primary_language_proficiency_encoded: 1→0, 2→1, 0→2 (Beginner, Intermediate, Advanced)
+  - student_encoded: 1→0, 0→1 (Currently student = 0)
+  - primary_language_commitment_encoded: 2→0, 3→1, 1→2, 4→3, 0→4 (low to high commitment)
+- Updated all visualization cells to use combined_data_fixed
+- Added Cell 6 to save fixed dataset and create updated encoding key
+- Saved: combined_survey_app_data_fixed.csv
+- Saved: combined_encoding_key_fixed.txt with documented changes
+
+[Remove Outliers in Analysis]
+"remove outliers for n_actve days above 97. remove extreme outliers for longest streak (anything above 2000)"
+
+- Added Cell 2 to remove outliers (BEFORE visualizations)
+- Remove n_active_days > 97 (shouldn't exceed 97-day study period)
+- Remove longest_streak > 2000 (extreme outliers)
+- Shows count and percentage of outliers before removal
+- Reports min/max before and after removal
+- Updates combined_data_fixed with cleaned data
+- Cell 5 (Save) now includes both encoding fixes AND outlier removal
+
+"ok lets do this before the visualizations though"
+
+- Restructured notebook order:
+  - Cell 0: Load data
+  - Cell 1: Fix encodings
+  - Cell 2: Remove outliers (BEFORE visualizations)
+  - Cell 3: Distribution of encoded variables
+  - Cell 4: Distribution of numeric variables
+  - Cell 5: Save fixed dataset and encoding key
+- All visualizations now show cleaned data with fixed encodings and no outliers
+
+"also make sure to save everything into the analysis folder"
+
+- Updated file paths to save in analysis folder (current directory)
+- combined_survey_app_data_fixed.csv (was ../combined_survey_app_data_fixed.csv)
+- combined_encoding_key_fixed.txt (was ../combined_encoding_key_fixed.txt)
+- Fixed UnicodeEncodeError by adding encoding='utf-8' to file writing
+- All outputs now in analysis/ folder for organization
+
+[Correlation Matrices Based on Distribution Notes]
+"based on my distrubtion notes, make appropriate correlation matrices (in sea color) and id like to see relationships between variables i noticed"
+
+- Added Cell 6: Calculate derived metrics
+  - lesson_completion_pct: Percentage of started lessons completed
+  - active_days_pct: Active days as percentage of 97-day period
+- Added Cell 7: Course Progress correlation matrix
+  - highest_course_progress vs engagement metrics
+  - Shows milestones relationship
+- Added Cell 8: Platform Tenure correlation matrix
+  - n_days_on_platform vs subscription/proficiency
+  - Explores long-term user patterns
+- Added Cell 9: Lesson Completion correlation matrix
+  - lesson_completion_pct vs user characteristics
+  - Shows what predicts completion
+- Added Cell 10: Platform Choice correlation matrix
+  - Platform vs income/country (potential paper topic)
+  - Explores demographic preferences
+- Added Cell 11: Motivation & Commitment correlation matrix
+  - Motivation types vs engagement metrics
+  - Shows relationship between commitment and behavior
+- All matrices use 'coolwarm' colormap (sea colors: blue/red)
+- Square heatmaps with correlation values displayed
+- Focused on relationships mentioned in distribution notes
+
+"use iridis colormap instead"
+
+- Updated all correlation matrices to use 'viridis' colormap
+- Changed from 'coolwarm' to 'viridis' in all 6 heatmaps
+- Viridis provides better color contrast and is colorblind-friendly
+
+[Relative Wealth Analysis - Platform & Subscription]
+"can we look at platform choice vs country/income? make a score from 0-1 of relative wealth dependeding on that country's average income, i want to look at how relative wealth affects subscription purchases and platform choice. i also want to see average score of each country (which country has the richest users relative to their own income)."
+
+- Added Cell 14: Create relative wealth score
+  - Normalizes income to 0-1 scale within each country
+  - Shows income distribution by country
+  - Calculates mean/median relative wealth overall
+  - Ranks countries by average relative wealth
+  - Shows which countries have wealthier users (relative to their own distribution)
+- Added Cell 15: Relative wealth analysis
+  - Subscription status by relative wealth (boxplot + stats)
+  - Platform choice by relative wealth (boxplot + stats)
+  - Shows mean/median/count for each group
+- Added Cell 16: Correlation matrix - Wealth, Platform & Subscription
+  - relative_wealth vs platform choice and subscription
+  - Explores country effects
+  - Uses viridis colormap
+- Added Cell 17: Platform choice by country & wealth
+  - Cross-tabulation: Platform distribution by country (%)
+  - Heatmap showing platform preferences per country
+  - Creates wealth quartiles (Q1-Q4)
+  - Cross-tabulation: Platform choice by wealth quartile
+  - Shows if wealthier users prefer certain platforms
+
+========================================
+

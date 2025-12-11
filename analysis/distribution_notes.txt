@@ -1,0 +1,167 @@
+DISTRIBUTION ANALYSIS NOTES
+================================================================================
+
+ENCODED VARIABLES:
+==================
+
+ANNUAL_INCOME:
+- Issue: Encoding 2.0 represents $151,000+ which creates huge gap
+- Fix needed: Recode 3→2, 4→3, 2→4 to maintain logical ordering
+- Current encodings don't reflect ordinal nature of income levels
+
+COUNTRY:
+- FR, JP, MX have high representation
+- Question: What languages are they learning? (Assuming English)
+- Visualization idea: Web diagram showing country → language learned relationships
+- TW and CO have low representation, but these are less populated countries (expected)
+- Proposal: Create ratio of population:duolingo representation for further insights
+
+PLATFORM:
+- Pretty balanced between iOS and Android
+- Odd finding: Most users from outside US where Android is dominant
+- Hypothesis: Duolingo userbase might not reflect general market trends
+- Research angle: How does income correlate with platform choice?
+- Research angle: Country-specific platform preferences
+- **POSSIBLE PAPER PROPOSAL**: Platform choice vs. country vs. income analysis
+- Desktop usage is low (expected, didn't even know there was a desktop client)
+
+SUBSCRIBER:
+- Encodings 0 and 2 are outliers (not critical for now)
+- Good amount of subscribers, but more would be better
+- Research question: Who is subscribing?
+- Hypothesis: "Richer" people tend to subscribe more
+- Proposal: Create wealth score based on:
+  - Country of origin
+  - Income relative to country's median income
+
+USAGE:
+- Issue: Encoding should be reversed
+- Fix needed: 0 (daily) should be 4, shift everything back one
+- Surprising: Many daily users
+- Research question: Are there trends in non-daily users?
+
+EMPLOYMENT:
+- Looks fine
+- Research angle: Relationship between usage frequency and employment status
+
+GENDER:
+- Slightly more females than males, but pretty balanced
+- Feature idea: Some kind of language exchange/penpal feature
+- Note: Don't want to turn Duolingo into dating app
+- Research done: See why Duolingo doesn't have penpals (obvious reasons)
+- Proposal: Distilled/safer version of language exchange feature could be interesting
+
+PROFICIENCY:
+- Fix needed: Switch encodings for logical sense
+- Correct order should be: 1 (Beginner), 2 (Intermediate), 0 (Advanced)
+- Huge difference between encoding 2 and 0
+- Caveat: This is self-reported data
+- Research angle: Worth investigating this gap
+
+STUDENT:
+- Fix needed: Encodings don't make logical sense
+- Should be: 1, 2, 0 OR 1, 0, 2
+- Most people aren't students (expected)
+- Opinion: Duolingo doesn't need to compete with universities when schools offer language classes
+
+FUTURE_CONTACT:
+- Unclear what to do with this variable yet
+
+LANGUAGE_COMMITMENT:
+- Fix needed: Encodings are incorrect
+- Should be: 2, 3, 1, 4, 0 for logical ordering
+- **ACTION ITEM**: Redo graphs and encodings after first round of notes
+- Distribution looks fine otherwise
+
+LANGUAGE_REVIEW:
+- 50/50 split (interesting)
+- Not sure what to think yet
+- Research angle: How does this correlate to proficiency?
+
+MOTIVATION:
+- **POWERFUL INSIGHT**: Could separate into long-term vs short-term motivations
+- Proposal: Devise different engagement plans based on motivation type
+- **HIGH PRIORITY**: Worth looking into further
+
+TOOK_PLACEMENT_TEST:
+- Research angle: Proficiency vs. placement test correlation
+
+================================================================================
+
+NUMERIC VARIABLES:
+==================
+
+TIME_SPENT:
+- Looks alright
+- Decision: Probably won't do much with this
+- Focus: Going more in product improvement direction, not improving data/analytics
+- More interesting to think about product features
+
+DISTRIBUTION OF NUMERIC VALUES:
+- Don't really need this overall
+
+HIGHEST_COURSE_PROGRESS:
+- Question: What do these values mean? Percentages? Number of lessons?
+- Observation: Bunch of jumps/milestones visible
+- Milestones at: 10%, 30%, 60%, 80%
+- Question: Why these specific milestones?
+- **ACTION ITEM**: Correlation matrix could provide insights
+
+HIGHEST_CROWN_COUNT:
+- Distribution makes sense
+
+N_ACTIVE_DAYS:
+- Dataset appears to be 0-100 range
+- Issue: Bunch of outliers visible
+- Note: Should probably be expressed as percentage (taken over 97-day period)
+- Question: How are outliers even possible?
+- **ACTION ITEM**: Remove outliers
+- **ACTION ITEM**: Correlation matrix with other variables
+
+N_LESSONS_STARTED + COMPLETED:
+- **ACTION ITEM**: Calculate percentage of lessons completed for each user
+- **ACTION ITEM**: Run correlation matrix on completion percentage
+
+LONGEST_STREAK:
+- **ACTION ITEM**: Remove outliers (maybe just 1)
+
+N_DAYS_ON_PLATFORM:
+- **RESEARCH FOCUS**: How this relates to:
+  - Subscription status
+  - Proficiency
+  - Other engagement metrics
+
+================================================================================
+
+NEXT STEPS:
+===========
+1. Fix all encoding issues (reorder to maintain logical/ordinal relationships)
+2. Redo graphs after encoding fixes
+3. Create correlation matrices for:
+   - highest_course_progress vs other variables
+   - n_active_days vs key variables
+   - lesson completion percentage vs other metrics
+   - n_days_on_platform vs subscription/proficiency
+4. Remove outliers from:
+   - n_active_days
+   - longest_streak
+5. Calculate derived metrics:
+   - Lesson completion percentage
+   - Wealth score (country + income)
+   - Active days as percentage
+6. Research questions to explore:
+   - Country → language learned visualization
+   - Platform choice vs income/country
+   - Motivation types → engagement strategies
+   - Proficiency vs placement test
+   - Language review vs proficiency
+
+PAPER/PROJECT PROPOSALS:
+========================
+- Platform preference analysis (country, income, demographics)
+- Motivation-based engagement strategies
+- Wealth/subscription correlation study
+- Language exchange feature (safe implementation)
+
+================================================================================
+

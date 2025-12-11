@@ -1,0 +1,7 @@
+APP USAGE DATA ENCODING KEY
+==================================================
+
+TOOK_PLACEMENT_TEST:
+  False -> 0
+  True -> 1
+
